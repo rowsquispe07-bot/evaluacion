@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/estilo1.css">
+</head>
+
+<body>
+    <div class="contenedor">
+        <div class="row">
+            <h1 class="stylesheet text-center bg-primary text-white p-3 fs-2">Evaluación WEB 2</h1>
+        </div>
+        <div class="row">
+            <div class="col-3">MENU
+                <nav class="navbar navbar-expand-lg bg-light">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="#"></a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                            aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarNav">
+                            <ul class="navbar-nav flex-column">
+                                <li class="nav-item">
+                                    <a class="nav-link active btn-menu" aria-current="page" href="#"
+                                        data-target="contenido-bienvenida">BIENVENIDA</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link btn-menu" href="#" data-target="contenido-perfil">PERFIL</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link btn-menu" href="#" data-target="contenido-pricing">Pricing</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link disabled">Disabled</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Contenido de BIENVENIDA -->
+            <div class="col"><h3 class="text-center">DESPLIEGUE</h3>
+                <div id="contenido-bienvenida" class="seccion-contenido">
+                    <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="imag/lpT.jfif" class="d-block w-100" alt="..." width="500px" height="480px">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="imag/cbT.jfif" class="d-block w-100" alt="..." width="500px" height="480px">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="imag/scT.jfif" class="d-block w-100" alt="..." width="500px" height="480px">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contenido de PERFIL (Oculto al inicio con d-none) -->
+                <div id="contenido-perfil" class="seccion-contenido inicial d-none">
+                                                
+                           <div class="inicial text-center">
+                                <div class="base">
+                                <div class="f1">1</div>
+                                <div class="f2">2</div>
+                                <div class="c1">3</div>
+                                <div class="c2">4</div>
+                                <div class="c3">5</div>
+                                </div>
+                            </div>
+                            
+                </div>
+
+                <!-- Contenido de Pricing (Oculto al inicio) -->
+                <div id="contenido-pricing" class="seccion-contenido d-none">
+                    <h4>Precios del Servicio</h4>
+                    <p>Detalles de planes y costos.</p>
+                </div>
+            </div>
+            <!-- Contenido de Home -->
+
+
+            <div class="col">
+                <h3 class="text-center">AVATAR</h3>
+                   <center> <img src="imag/avatar.jpg.jpeg" alt=""  width="400px" height="480px">
+            </div>
+        </div>
+        <div class="row">
+            <h2 class="stylesheet text-center bg-light">Copyright@Janeth Rosmery Quispe Rojas, 2026</h2>
+        </div>
+    </div>
+
+    <!--llamara al enlcae a la columna 2-->
+
+    <script>
+        document.querySelectorAll('.btn-menu').forEach(enlace => {
+            enlace.addEventListener('click', function (e) {
+                e.preventDefault(); // Evita que la página agregue el '#' al final de la URL
+
+                // 1. Ocultar todas las secciones dinámicas agregando d-none
+                document.querySelectorAll('.seccion-contenido').forEach(seccion => {
+                    seccion.classList.add('d-none');
+                });
+
+                // 2. Mostrar únicamente la sección seleccionada
+                const objetivoId = this.getAttribute('data-target');
+                document.getElementById(objetivoId).classList.remove('d-none');
+
+                // 3. Cambiar visualmente el estado activo en el menú
+                document.querySelectorAll('.btn-menu').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>

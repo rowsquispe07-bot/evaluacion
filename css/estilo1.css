@@ -1,0 +1,59 @@
+.inicial{
+    background-color: aqua;
+    display: flex;
+   justify-content: center;
+   align-content: center;
+   width: 400px;
+   height: 490px;   
+    
+}
+.base {
+    display: grid;
+    grid-gap: 0px; /* Separación pequeña para que se noten los bloques individuales */
+   
+    /* Configuración exacta de tu dibujo: 4 columnas y 5 filas */
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+    
+    /* Dibujo de la J en la malla (el punto '.' representa un espacio vacío) */
+    grid-template-areas: "f2 f2 f2 f2"   /* Fila 1: El techo azul ocupa las 4 columnas */
+                         "c3 c3 f1 f1"    /* Fila 2: El cuerpo amarillo baja por la tercera columna */
+                         "c2 c2 f1 f1"    /* Fila 3: El cuerpo amarillo continúa bajando */
+                         "c2 c2 f1 f1"    /* Fila 4: El bloque aqua inicia la colita en la columna 1 */
+                         "c1 c1 c1 c1";   /* Fila 5: La colita aqua se une con la base del amarillo */
+}/* 1. Bloque del techo superior */
+.f2 {
+    background-color: blue;
+    grid-area: f2;
+    width:320px;
+    height: 100px;
+}
+
+/* 2. Bloque del cuerpo vertical largo */
+.f1 {
+    background-color: yellow;
+    grid-area: f1;
+    width:45px;
+    height: 300px;
+    justify-self:flex-start;
+    align-content: flex-start;
+}   
+    /* 3. Bloque de la colita del lado izquierdo */
+.c1 {
+    background-color: black;
+    grid-area: c1;
+    width:320px;
+    height: 80px;
+}
+.c2 {
+    background-color: green;
+    grid-area: c2;
+    width: 60px;
+    height:200px;
+}
+.c3{
+     background-color: aqua;
+    grid-area: c2;
+    width: 80px;
+    height:50px;
+}
